@@ -1,0 +1,13 @@
+name: markdownlint-cli2
+fork_parent: DavidAnson/markdownlint-cli2
+description: A fast, flexible, configuration-based command-line interface for linting
+  Markdown/CommonMark files with the markdownlint library
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: false
+has_issues: false
+import_id: true
+rulesets: []

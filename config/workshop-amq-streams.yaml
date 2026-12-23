@@ -1,0 +1,12 @@
+name: workshop-amq-streams
+fork_parent: redhat-canada/workshop-amq-streams
+description: ''
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

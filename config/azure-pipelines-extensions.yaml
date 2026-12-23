@@ -1,0 +1,12 @@
+name: azure-pipelines-extensions
+fork_parent: microsoft/azure-pipelines-extensions
+description: Collection of all RM and deployment extensions
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

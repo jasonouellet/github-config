@@ -1,0 +1,12 @@
+name: go-synology
+fork_parent: synology-community/go-synology
+description: OpenApi Definition for DSM
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

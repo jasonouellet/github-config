@@ -1,0 +1,11 @@
+name: TFS.CopyWorkItem
+description: Copy WorkItems from TFS
+visibility: public
+is_template: false
+topics: []
+archived: true
+has_projects: true
+has_wiki: true
+has_issues: true
+import_id: true
+rulesets: []

@@ -1,0 +1,12 @@
+name: terraform-provider-synology
+fork_parent: synology-community/terraform-provider-synology
+description: Terraform provider to manage DSM APIs on Synology NAS
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

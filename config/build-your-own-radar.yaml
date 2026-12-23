@@ -1,0 +1,12 @@
+name: build-your-own-radar
+fork_parent: thoughtworks/build-your-own-radar
+description: A library that generates an interactive radar, inspired by https://thoughtworks.com/radar/.
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

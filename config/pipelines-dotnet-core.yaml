@@ -1,0 +1,12 @@
+name: pipelines-dotnet-core
+fork_parent: MicrosoftDocs/pipelines-dotnet-core
+description: A simple ASP.NET Core MVC app for Azure Pipelines docs
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

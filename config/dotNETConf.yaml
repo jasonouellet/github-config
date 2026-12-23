@@ -1,0 +1,13 @@
+name: dotNETConf
+fork_parent: dotnet-presentations/dotNETConf
+description: Creative and technical content for running a .NET Conf local event in
+  your community
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

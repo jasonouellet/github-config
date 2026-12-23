@@ -1,0 +1,13 @@
+name: TestSecureApiSample
+fork_parent: ardalis/TestSecureApiSample
+description: A sample showing how to test a secure API endpoint using xunit, identityserver4,
+  and environment variables
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

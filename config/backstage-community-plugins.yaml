@@ -1,0 +1,12 @@
+name: backstage-community-plugins
+fork_parent: backstage/community-plugins
+description: Community plugins for Backstage
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

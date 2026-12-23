@@ -1,0 +1,12 @@
+name: LFS183x-resources
+fork_parent: lftraining/LFS183x-resources
+description: resources for LFS183x
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

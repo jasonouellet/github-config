@@ -1,0 +1,12 @@
+name: snyk-azure-pipelines-task
+fork_parent: snyk/snyk-azure-pipelines-task
+description: ''
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: false
+has_issues: false
+import_id: true
+rulesets: []

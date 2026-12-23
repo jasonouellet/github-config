@@ -1,0 +1,12 @@
+name: pre-commit-action
+fork_parent: pre-commit/action
+description: a GitHub action to run `pre-commit`
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: false
+has_issues: false
+import_id: true
+rulesets: []

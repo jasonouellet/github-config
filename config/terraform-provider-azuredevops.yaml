@@ -1,0 +1,12 @@
+name: terraform-provider-azuredevops
+fork_parent: microsoft/terraform-provider-azuredevops
+description: Terraform Azure DevOps provider
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: false
+has_issues: false
+import_id: true
+rulesets: []

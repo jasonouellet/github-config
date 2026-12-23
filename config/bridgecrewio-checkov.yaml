@@ -1,0 +1,14 @@
+name: bridgecrewio-checkov
+fork_parent: bridgecrewio/checkov
+description: Prevent cloud misconfigurations and find vulnerabilities during build-time
+  in infrastructure as code, container images and open source packages with Checkov
+  by Bridgecrew.
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

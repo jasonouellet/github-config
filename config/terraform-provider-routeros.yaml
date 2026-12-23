@@ -1,0 +1,12 @@
+name: terraform-provider-routeros
+fork_parent: terraform-routeros/terraform-provider-routeros
+description: Terraform Provider for Mikrotik RouterOS
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []

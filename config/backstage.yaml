@@ -1,0 +1,12 @@
+name: backstage
+fork_parent: backstage/backstage
+description: Backstage is an open framework for building developer portals
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: false
+has_issues: false
+import_id: true
+rulesets: []

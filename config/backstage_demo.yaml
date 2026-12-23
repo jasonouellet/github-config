@@ -1,0 +1,12 @@
+name: backstage_demo
+fork_parent: backstage/demo
+description: The Backstage demo deployment
+visibility: public
+is_template: false
+topics: []
+archived: false
+has_projects: true
+has_wiki: true
+has_issues: false
+import_id: true
+rulesets: []
