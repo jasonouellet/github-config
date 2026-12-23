@@ -5,9 +5,15 @@ locals {
     if config.import_id == true
   }
 
+  import_active_repos = {
+    for name, config in local.import_repos :
+    name => config
+    if !config.archived
+  }
+
   import_rulesets = {
     for item in flatten([
-      for repo_name, config in local.import_repos : [
+      for repo_name, config in local.import_active_repos : [
         for ruleset in try(config.rulesets, []) : {
           key       = "${repo_name}:${ruleset.name}"
           repo_name = repo_name
@@ -28,9 +34,9 @@ import {
 }
 
 import {
-  for_each = local.import_repos
+  for_each = local.import_active_repos
 
-  to = module.repositories[each.key].github_repository_vulnerability_alerts.this
+  to = module.repositories[each.key].github_repository_vulnerability_alerts.this[0]
   id = each.key
 }
 

@@ -26,6 +26,13 @@ class CodeScanningDefaultsTest(unittest.TestCase):
         self.assertEqual(self.required_tool_names(config), {"CodeQL"})
         self.assertNotIn("code_scanning", config)
 
+    def test_fork_metadata_does_not_change_terraform_inputs(self) -> None:
+        without_fork = self.load_config("name: example\nrulesets: []\n")
+        with_fork = self.load_config(
+            "name: example\nfork_parent: upstream/repo\nrulesets: []\n"
+        )
+        self.assertEqual(with_fork, without_fork)
+
     def test_sonarcloud_option_requires_published_status_check(self) -> None:
         config = self.load_config(
             "name: example\ncode_scanning:\n  require_sonarcloud: true\n"

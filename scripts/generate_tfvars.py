@@ -36,6 +36,7 @@ SCHEMA_DEFAULTS = {
     "description": "",
     "visibility": "private",
     "is_template": False,
+    "fork_parent": None,
     "auto_init": True,
     "gitignore_template": None,
     "license_template": None,
@@ -336,6 +337,7 @@ def load_repo_config(file_path: Path) -> tuple[str, dict]:
     config.pop("name", None)
     # These options are consumed to construct ruleset rules, not Terraform inputs.
     config.pop("code_scanning", None)
+    config.pop("fork_parent", None)
 
     return repo_name, config
 

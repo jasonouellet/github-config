@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/jasonouellet/github-config/main/schemas/repository.schema.json",
   "title": "GitHub Repository Configuration",
-  "description": "Schema v1.5.0 — validates repository configuration files in the config/ directory.",
+  "description": "Schema v1.7.0 — validates repository configuration files in the config/ directory.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -23,6 +23,11 @@
     "is_template": {
       "type": "boolean",
       "description": "Whether the repository is a template repository."
+    },
+    "fork_parent": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "description": "Informational immediate parent repository of a fork, in owner/repository format; not managed by OpenTofu."
     },
     "auto_init": {
       "type": "boolean",

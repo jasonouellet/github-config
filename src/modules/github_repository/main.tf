@@ -24,15 +24,27 @@ resource "github_repository" "this" {
   archived               = var.archived
 }
 
+moved {
+  from = github_repository_vulnerability_alerts.this
+  to   = github_repository_vulnerability_alerts.this[0]
+}
+
 resource "github_repository_vulnerability_alerts" "this" {
+  count = var.archived ? 0 : 1
+
   repository = github_repository.this.name
   enabled    = true
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 locals {
   rulesets_by_name = {
     for rs in var.rulesets :
     rs.name => rs
+    if !var.archived
   }
 }
 
@@ -43,6 +55,10 @@ resource "github_repository_ruleset" "this" {
   name        = each.value.name
   target      = each.value.target
   enforcement = each.value.enforcement
+
+  lifecycle {
+    prevent_destroy = true
+  }
 
   dynamic "bypass_actors" {
     for_each = each.value.bypass_actors

@@ -10,7 +10,7 @@ variable file, and GitHub Actions CI/CD pipelines validate and apply changes aut
 
 ## Directory Structure
 
-```
+```txt
 .
 ├── .devcontainer/                  # Dev Container configuration (VS Code / GitHub Codespaces)
 │   └── devcontainer.json
@@ -95,7 +95,7 @@ All options:
 
 Each error line shows the YAML field path and a description, for example:
 
-```
+```txt
 [FAIL] config/my-repo.yaml
        - visibility: 'staging' is not one of ['public', 'private', 'internal']
   - rulesets.0.rules.pull_request.required_approving_review_count: 10 is greater than the maximum of 6
@@ -161,6 +161,30 @@ When preparing a release, move relevant entries from `## Unreleased` to a new da
 
 ## Adding or Updating a Repository
 
+To discover repositories owned by the authenticated GitHub user and create
+missing YAML configurations, authenticate with `gh auth login` and run:
+
+```bash
+python scripts/discover_repositories.py --dry-run
+python scripts/discover_repositories.py
+```
+
+Use `--owner ORGANIZATION` for an organization, and `--config-dir DIR` to choose
+another existing configuration directory. The listing includes repositories
+visible to the authenticated account; the token must have access to the private
+repositories and their settings. Existing configurations are never overwritten.
+Generated files preserve available repository settings, set `import_id: true`,
+record a fork's immediate `fork_parent`, and use `rulesets: []` to avoid
+creating the default ruleset. Existing GitHub
+rulesets are not imported. Repository names beginning with `example` are not
+supported because the tfvars generator ignores those files.
+Existing configurations are not updated by discovery.
+
+Review the generated files and run validation, tfvars generation and `tofu plan`
+before applying: the module also manages settings and resources not fully
+represented by the GitHub repository response. The script warns when merge
+settings are unavailable; omitted settings use this project's defaults.
+
 1. Create or edit a YAML file in `config/` (one file per repository):
 
 ```yaml
@@ -213,6 +237,7 @@ tofu plan
 | `description` | string | `""` | Short description |
 | `visibility` | string | `"private"` | `public`, `private`, or `internal` |
 | `is_template` | bool | `false` | Mark as a template repository |
+| `fork_parent` | string | *(none)* | Identifies a fork by its immediate parent in `owner/repository` format; informational only, not passed to OpenTofu |
 | `auto_init` | bool | `true` | Initialize with a README |
 | `gitignore_template` | string | `null` | e.g. `"Terraform"`, `"Python"` |
 | `license_template` | string | `null` | e.g. `"mit"`, `"apache-2.0"` |
@@ -223,6 +248,34 @@ tofu plan
 | `code_scanning.require_sonarcloud` | bool | `false` | Require the `SonarCloud Code Analysis` status check |
 | `code_scanning.require_trivy` | bool | `false` | Require Trivy results uploaded to GitHub Code Scanning |
 | `rulesets` | list | default `main` ruleset | Repository rulesets managed by `github_repository_ruleset` |
+
+### Archived repositories
+
+Discovery records the GitHub `archived` value and marks archived repositories in
+its listing. With `archived: true`, OpenTofu continues to manage the repository
+itself, but does not manage or import its rulesets or vulnerability alerts.
+Other repository settings can still appear in the plan: review them separately.
+
+**Before applying this change or archiving a managed repository**, pause
+automation and migrate any existing rulesets and vulnerability alerts out of
+OpenTofu state without deleting them on GitHub:
+
+1. Make sure a recoverable, access-controlled state backup is available.
+2. Run `tofu state list` from `src/` and identify only the archived
+   repository's `github_repository_ruleset` and
+   `github_repository_vulnerability_alerts` addresses.
+3. Run `tofu state rm 'EXACT_ADDRESS'` separately for each identified address.
+   Do not remove the `github_repository` resource itself. For vulnerability
+   alerts, the existing address may be unindexed or end in `[0]`.
+4. Run `tofu plan` and verify that no rulesets or vulnerability alerts will be
+   destroyed or modified for archived repositories before resuming automation.
+
+These resources have `prevent_destroy` enabled to block accidental destruction
+if migration is missed. This protection also blocks intentional removal or
+renaming of rulesets and removal of alert resources on active repositories;
+those operations require a deliberate, reviewed migration or lifecycle change.
+After unarchiving, existing rulesets and alerts must be imported again before
+apply; set the appropriate repository and ruleset import IDs and review the plan.
 
 ### rulesets
 

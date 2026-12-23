@@ -69,13 +69,47 @@ run "full_repository" {
 run "archived_repository" {
   command = plan
 
+  module {
+    source = "../../src/modules/github_repository"
+  }
+
   variables {
     name     = "test-repo-archived"
     archived = true
+    rulesets = [{
+      name  = "main"
+      rules = {}
+    }]
   }
 
   assert {
-    condition     = module.under_test.name == "test-repo-archived"
-    error_message = "Repository name must be 'test-repo-archived'."
+    condition     = github_repository.this.archived
+    error_message = "The repository must remain archived."
+  }
+
+  assert {
+    condition     = length(github_repository_vulnerability_alerts.this) == 0 && length(github_repository_ruleset.this) == 0
+    error_message = "Archived repositories must not manage vulnerability alerts or rulesets."
+  }
+}
+
+run "active_repository_resources" {
+  command = plan
+
+  module {
+    source = "../../src/modules/github_repository"
+  }
+
+  variables {
+    name = "test-repo-active"
+    rulesets = [{
+      name  = "main"
+      rules = {}
+    }]
+  }
+
+  assert {
+    condition     = length(github_repository_vulnerability_alerts.this) == 1 && length(github_repository_ruleset.this) == 1
+    error_message = "Active repositories must continue to manage vulnerability alerts and rulesets."
   }
 }
